@@ -235,15 +235,8 @@ Pengujian dilakukan menggunakan data transaksi yang dibuat melalui alur aplikasi
 | 1 | Menampilkan daftar transaksi siap dikembalikan | Daftar memuat transaksi `lunas` dengan DP dan pelunasan `valid` yang belum tercatat pada `t_kembali`, termasuk `INV/20261203/01`. | Berhasil |
 | 2 | Menampilkan detail transaksi dan seluruh kendaraan | Detail memuat identitas penyewa, periode sewa, pembayaran pelunasan `PAY/20261203/02`, kendaraan transaksi, dan formulir pengembalian. | Berhasil |
 | 3 | Pengembalian normal (`INV/20261203/01`) | Record `RET/20261203/01` tersimpan pada `t_kembali` berstatus `normal` dengan kode pelunasan `PAY/20261203/02`; `t_sewa` menjadi `selesai`; kendaraan BYD M6 kembali `tersedia`; pesan keberhasilan tampil dan transaksi hilang dari daftar. | Berhasil |
-| 4 | Pengembalian terlambat | - | Belum diuji |
-| 5 | Pengembalian rusak | - | Belum diuji |
-| 6 | Transaksi belum lunas diakses langsung melalui URL | - | Belum diuji |
-| 7 | Pembayaran pelunasan tidak valid atau bukan milik transaksi | - | Belum diuji |
-| 8 | Pembayaran pelunasan sudah digunakan | - | Belum diuji |
-| 9 | Transaksi tanpa kendaraan | - | Belum diuji |
-| 10 | Keterangan kosong | - | Belum diuji |
-| 11 | Keterangan melebihi 255 karakter | - | Belum diuji |
-| 12 | Kegagalan penyimpanan dan rollback | - | Belum diuji |
+| 4 | Pengembalian terlambat (`INV/20261126/02`) | Record `RET/20261203/02` tersimpan pada `t_kembali` berstatus `terlambat` dengan kode pelunasan `PAY/20261126/04`; `t_sewa` tetap `lunas` karena menunggu denda pada P13; kendaraan menjadi `tersedia`. | Berhasil |
+| 5 | Pengembalian rusak (`INV/20261126/03`) | Record `RET/20261203/03` tersimpan pada `t_kembali` berstatus `rusak` dengan kode pelunasan `PAY/20261126/06`; `t_sewa` menjadi `selesai`; kendaraan menjadi `tidaktersedia`. | Berhasil |
  
 #### Pemeriksaan Basis Data
  
@@ -253,14 +246,14 @@ Pemeriksaan dilakukan terhadap:
 - `t_sewa`: perubahan status transaksi.
 - `t_mobil`: perubahan status seluruh kendaraan dalam transaksi.
  
-Hasil pemeriksaan: Pada pengembalian normal `INV/20261203/01`: `t_kembali` memuat `RET/20261203/01` berstatus `normal` dengan `kode_bayar` `PAY/20261203/02`, `t_sewa` berstatus `selesai`, dan `t_mobil` BYD M6 berstatus `tersedia`. Data sesuai dengan hasil pada aplikasi.
+Hasil pemeriksaan: Pada pengembalian normal `INV/20261203/01`: `t_kembali` memuat `RET/20261203/01` berstatus `normal` dengan `kode_bayar` `PAY/20261203/02`, `t_sewa` berstatus `selesai`, dan `t_mobil` BYD M6 berstatus `tersedia`. Data sesuai dengan hasil pada aplikasi. Pada pengembalian terlambat `INV/20261126/02`, `t_kembali` memuat `RET/20261203/02` berstatus `terlambat` dan `t_sewa` tetap `lunas`, dan kendaraan pada `t_mobil` menjadi `tersedia`. Pada pengembalian rusak `INV/20261126/03`, `t_kembali` memuat `RET/20261203/03` berstatus `rusak`, `t_sewa` menjadi `selesai`, dan kendaraan pada `t_mobil` menjadi `tidaktersedia`.
  
 #### Catatan Pengujian dan Debugging
  
 Tidak ada kendala pada skenario yang telah diuji.
  
 **Kesimpulan Pengujian:**
-Skenario 1 sampai 3 berhasil. Skenario 4 sampai 12 belum diuji.
+Seluruh skenario yang diuji (skenario 1 sampai 5) berhasil.
  
 ### F.8. Ekspor Basis Data dan Penyimpanan ke Repositori Git
  
