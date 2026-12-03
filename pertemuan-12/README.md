@@ -59,3 +59,50 @@ Dokumentasi P12 disiapkan pada `pertemuan-12\README.md`. Workspace `dpwl-2522500
 Pengelolaan versi dilakukan secara bertahap menggunakan Git dengan perintah `git add .`, `git commit -m`, dan `git push`.
 
 ---
+## B. Analisis Persyaratan Pengembalian Kendaraan
+
+P12 mengembangkan proses pengembalian kendaraan setelah transaksi memenuhi persyaratan pembayaran, yaitu pembayaran DP dan pelunasan telah diverifikasi valid. Transaksi yang dapat diproses harus berstatus `lunas` dan belum pernah dicatat pada tahap pengembalian.
+
+Proses pengembalian menggunakan tabel `t_sewa`, `t_bayar`, `t_penyewa`, `t_pilih`, `t_mobil`, dan `t_kembali`. Data pengembalian dicatat pada tingkat transaksi melalui satu record pada tabel `t_kembali`, yang mencakup waktu aktual, kondisi pengembalian, keterangan, dan referensi pembayaran pelunasan.
+
+Kondisi pengembalian terdiri atas `normal`, `terlambat`, dan `rusak`. Pengembalian normal mengubah status transaksi menjadi `selesai` dan kendaraan menjadi `tersedia`. Pengembalian terlambat mempertahankan status transaksi `lunas` untuk menunggu proses denda pada P13, sedangkan kendaraan menjadi `tersedia`. Pengembalian rusak mengubah status transaksi menjadi `selesai` dan seluruh kendaraan dalam transaksi menjadi `tidaktersedia`.
+
+Implementasi direncanakan menggunakan pemisahan tanggung jawab MVC. Model mengelola pengambilan, validasi, dan penyimpanan data; Controller menangani permintaan, pengendalian akses, serta alur proses; sedangkan View menyajikan informasi dan formulir pengembalian.
+
+Analisis ini menjadi dasar implementasi pada Bagian C sampai dengan F. Pencatatan denda dan riwayat transaksi tidak termasuk ruang lingkup implementasi P12.
+
+## C. Implementasi Model Pengembalian
+ 
+### File yang Diimplementasikan
+ 
+`application/models/Pengembalian_model.php`
+ 
+Model Pengembalian bertanggung jawab untuk mengambil data transaksi yang memenuhi persyaratan pengembalian, mengambil detail transaksi, membuat kode pengembalian, memvalidasi persyaratan pengembalian, serta menyimpan data pengembalian dan memperbarui status transaksi maupun kendaraan.
+ 
+### Method Model
+ 
+| Method | Tanggung Jawab |
+|---|---|
+| `__construct()` | Menginisialisasi koneksi basis data MySQLi. |
+| `getDaftarPengembalian()` | Mengambil daftar transaksi yang memenuhi persyaratan pengembalian. |
+| `getDetailPengembalian()` | Mengambil detail transaksi, penyewa, pembayaran pelunasan, dan kendaraan. |
+| `getDaftarKendaraan()` | Mengambil daftar kendaraan berdasarkan transaksi. |
+| `buatKodePengembalian()` | Membuat kode pengembalian dengan format `RET/YYYYMMDD/NN`. |
+| `prosesPengembalian()` | Memvalidasi dan memproses pengembalian, menyimpan data, serta memperbarui status transaksi dan kendaraan. |
+ 
+### Implementasi Basis Data
+ 
+- Pengambilan dan pengolahan data menggunakan prepared statement MySQLi.
+- Relasi data transaksi, penyewa, pembayaran, dan kendaraan diambil melalui kueri lintas tabel.
+- Proses penyimpanan menggunakan transaksi basis data (`begin_transaction()`, `commit()`, dan `rollback()`) untuk menjaga konsistensi perubahan data.
+ 
+### Status Implementasi dan Pemeriksaan
+ 
+- [x] Model Pengembalian telah diimplementasikan.
+- [x] Pemeriksaan sintaks PHP telah dilakukan.
+- [x] Pengujian fungsional seluruh skenario pengembalian.
+- [x] Pemeriksaan konsistensi data pada tabel `t_kembali`, `t_sewa`, dan `t_mobil`.
+ 
+**Catatan:** Pengujian fungsional dan pemeriksaan konsistensi data secara menyeluruh dilakukan pada tahap F.7 setelah seluruh komponen aplikasi terintegrasi.
+ 
+---
