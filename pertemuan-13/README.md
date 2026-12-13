@@ -1,0 +1,41 @@
+# P13 Denda Keterlambatan dan Riwayat Transaksi dengan MVC
+
+Dokumentasi ini berisi laporan bertahap mengenai persiapan, analisis, implementasi arsitektur Model-View-Controller (MVC), integrasi rute serta antarmuka, hingga pengujian fitur **Denda/Biaya Keterlambatan** dan **Riwayat Transaksi Penyewa** pada mata kuliah Desain dan Pemrograman Web Lanjutan (IS203).
+
+---
+
+## A. Dokumentasi Persiapan Baseline P12
+
+### A.1. Workspace dan Artefak P12
+Artefak P12 telah disalin ke workspace `dpwl-2522500038\` sebagai dasar pengembangan P13. Pengembangan dilakukan secara kumulatif dengan mempertahankan struktur aplikasi dan fitur dari pertemuan sebelumnya.
+
+### A.2. Struktur Aplikasi dan Basis Data
+Struktur aplikasi *homemade MVC* dan konfigurasi basis data MySQL telah diperiksa. Tabel yang digunakan dalam proses denda dan riwayat transaksi meliputi `t_sewa`, `t_pilih`, `t_mobil`, `t_bayar`, `t_penyewa`, `t_kembali`, dan `t_denda`.
+
+* **Status pemeriksaan:** Berhasil diverifikasi (seluruh direktori inti MVC, file konfigurasi, dan tabel basis data tersedia).
+* **Temuan:** Tidak ditemukan kendala pada struktur tabel maupun kolom yang dibutuhkan.
+* **Perbaikan:** Tidak diperlukan; `base_url` pada `application/config/config.php` sudah sesuai dengan nama folder workspace.
+
+### A.3. Pemeriksaan Fitur Pengembalian P12
+Fitur pengembalian kendaraan P12 diperiksa melalui aplikasi. Pemeriksaan mencakup daftar transaksi, detail pengembalian, informasi penyewa dan kendaraan, pembayaran pelunasan, pencatatan waktu aktual, kondisi pengembalian, serta pencegahan pemrosesan pengembalian berulang.
+
+* **Status pengujian:** Berhasil dijalankan tanpa galat.
+* **Temuan:** Data pengembalian tersimpan dengan baik pada `t_kembali` beserta status kondisi (`normal`, `terlambat`, `rusak`) dan waktu aktual (`tgl_wkt_blk`).
+* **Perbaikan:** Tidak diperlukan perbaikan tambahan.
+
+Data pengembalian pada tabel `t_kembali` digunakan sebagai salah satu sumber data dalam pengembangan fitur denda P13.
+
+### A.4. Pemeriksaan Relasi Data Transaksi, Pembayaran, dan Pengembalian
+Relasi data transaksi, kendaraan, penyewa, pembayaran, pengembalian, dan denda telah diperiksa berdasarkan struktur basis data aplikasi.
+
+Relasi yang digunakan:
+* `t_sewa` dengan `t_pilih` berdasarkan `kode_sewa`.
+* `t_pilih` dengan `t_mobil` berdasarkan `no_plat`.
+* `t_bayar` dengan transaksi berdasarkan `kode_sewa`.
+* `t_kembali` dengan pembayaran berdasarkan `kode_bayar`.
+* `t_denda` dengan pengembalian berdasarkan `kode_kembali`.
+* `t_sewa` dengan penyewa berdasarkan `user_plg`.
+
+* **Status pemeriksaan:** Seluruh kueri relasi antartabel berjalan konsisten dan mengembalikan data yang akurat.
+* **Temuan:** Penggabungan tabel (*JOIN*) secara langsung untuk transaksi dengan banyak kendaraan dan pembayaran menghasilkan kombinasi baris berulang, sehingga kueri riwayat transaksi perlu dipisah per entitas.
+* **Perbaikan:** Menerapkan pengambilan data terpisah berdasarkan `kode_sewa` pada Model Riwayat Transaksi.
