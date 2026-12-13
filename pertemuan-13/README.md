@@ -112,3 +112,22 @@ Proses yang diterapkan meliputi:
 * Pemanggilan `getRiwayatTransaksi()` sesuai dengan method pada `Transaksi_model`.
 * View `penyewa/riwayat_transaksi` tersedia.
 * Route `penyewa/riwayat-transaksi` mengarah ke `Mpenyewa_controller/riwayatTransaksi`.
+
+---
+
+## E. Integrasi Route dan Navigasi Menu
+
+### E.1. Menambahkan Route Denda dan Riwayat Transaksi
+Berkas `application/config/routes.php` dimodifikasi dengan menambahkan lima *route* P13 tanpa menghapus *route* dari pertemuan sebelumnya.
+
+| URL | Controller / Method | Tujuan |
+| :--- | :--- | :--- |
+| `admin/denda` | `Denda_controller/index` | Daftar denda |
+| `admin/denda/detail/(:any)` | `Denda_controller/detail/$1` | Detail denda |
+| `admin/denda/proses/(:any)` | `Denda_controller/proses/$1` | Proses pencatatan denda |
+| `admin/denda/cetak/(:any)` | `Denda_controller/cetak/$1` | Pencetakan bukti denda |
+| `penyewa/riwayat-transaksi` | `Mpenyewa_controller/riwayatTransaksi` | Riwayat transaksi penyewa |
+
+**Verifikasi:**
+* Route P2–P12 tetap dipertahankan tanpa duplikasi pemetaan URL.
+* Seluruh route P13 mengarah ke Controller dan method yang sesuai.
