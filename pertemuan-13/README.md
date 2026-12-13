@@ -95,3 +95,20 @@ Controller Denda dibuat pada `application/controllers/Denda_controller.php` untu
 * `proses()` menerima jumlah jam keterlambatan dan tarif per jam, kemudian meneruskan pencatatan kepada Model.
 
 Controller membatasi akses menggunakan `require_admin_login()` dan memeriksa metode HTTP melalui `wajibMetode()`. Permintaan untuk menampilkan halaman menggunakan `GET`, sedangkan pemrosesan denda menggunakan `POST`. Setelah proses berhasil atau gagal, pesan hasil disimpan dalam *session* dan pengguna diarahkan melalui `redirectDenganPesan()` menggunakan pola *Post-Redirect-Get* (PRG).
+
+### D.2. Memodifikasi Controller Penyewa untuk Menampilkan Riwayat Transaksi
+Berkas `application/controllers/Mpenyewa_controller.php` dimodifikasi dengan menambahkan method `riwayatTransaksi()`. Method ini menangani permintaan halaman riwayat transaksi penyewa yang sedang login.
+
+Proses yang diterapkan meliputi:
+1. Memeriksa *session* `penyewa_user_plg` untuk memastikan penyewa telah login.
+2. Membatasi akses halaman menggunakan metode HTTP `GET`.
+3. Mengambil identitas penyewa dari *session*.
+4. Memanggil `getRiwayatTransaksi()` pada `Transaksi_model` untuk memperoleh data transaksi milik penyewa.
+5. Mengirimkan data riwayat transaksi dan jumlah kendaraan pada keranjang aktif ke view `penyewa/riwayat_transaksi`.
+6. Menangani kesalahan pengambilan data menggunakan pencatatan error (`error_log`) dan respons HTTP 500.
+
+**Verifikasi:**
+* Method `riwayatTransaksi()` berada di dalam class `Mpenyewa_controller`.
+* Pemanggilan `getRiwayatTransaksi()` sesuai dengan method pada `Transaksi_model`.
+* View `penyewa/riwayat_transaksi` tersedia.
+* Route `penyewa/riwayat-transaksi` mengarah ke `Mpenyewa_controller/riwayatTransaksi`.
