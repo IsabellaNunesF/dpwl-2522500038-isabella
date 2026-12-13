@@ -179,3 +179,16 @@ Berkas `application/views/penyewa/riwayat_transaksi.php` dibuat menggunakan temp
 * Menampilkan status transaksi dengan *badge* warna yang sesuai untuk 8 status (`keranjang`, `diajukan`, `disetujui`, `aktif`, `lunas`, `selesai`, `ditolak`, `batal`).
 * Rincian pembayaran, pengembalian, dan denda ditampilkan menggunakan komponen Bootstrap *Collapse*.
 * Informasi internal admin (`ket_blk`) tidak ditampilkan pada halaman penyewa.
+
+---
+
+## G. Pengujian dan Artefak Basis Data
+
+### G.1. Skenario Pengujian
+* **Skenario Valid:** Pencatatan denda pada pengembalian berstatus `terlambat` berhasil menyimpan data ke `t_denda` dengan format `FINE/YYYYMMDD/N`, mengubah `status_sewa` menjadi `selesai`, dan memperbarui `status_unit` kendaraan menjadi `tersedia`. Riwayat transaksi muncul pada akun penyewa terkait.
+* **Skenario Tidak Valid & Kasus Batas:** Percobaan mencatat denda ulang pada pengembalian yang sudah didenda ditolak oleh sistem. Pengembalian lebih awal tetap dapat diproses dengan nilai jam `0` atau sesuai kebijakan admin. Akses halaman tanpa login atau metode HTTP yang salah ditolak dengan kode respons yang sesuai (405/redirect).
+
+Pengujian skenario di atas dijalankan pada salinan basis data.
+
+### G.2. Ekspor Basis Data
+Struktur dan data terbaru setelah seluruh implementasi P13 selesai telah diekspor ke dalam berkas `.sql` di dalam direktori `pertemuan-13\`.
