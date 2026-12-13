@@ -138,3 +138,9 @@ Berkas `application/views/templates/sidebar.php` dimodifikasi dengan menambahkan
 **Verifikasi:**
 * Menu Denda Keterlambatan tampil pada sidebar admin dan mengarah ke `admin/denda`.
 * Menu-menu dari pertemuan sebelumnya tetap tersedia.
+
+### E.3. Mengintegrasikan Navigasi Riwayat pada Navbar Penyewa
+Berkas `application/views/katalog/navbar.php` dimodifikasi dengan menambahkan menu **Riwayat** pada navigasi penyewa (di dalam blok kondisi `$isPenyewaLogin`) yang diarahkan ke URL `penyewa/riwayat-transaksi`.
+
+**Verifikasi:**
+* Menu Riwayat hanya tampil ketika penyewa sudah login dan mengarah ke halaman `penyewa/riwayat-transaksi`.
