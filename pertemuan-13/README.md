@@ -144,3 +144,15 @@ Berkas `application/views/katalog/navbar.php` dimodifikasi dengan menambahkan me
 
 **Verifikasi:**
 * Menu Riwayat hanya tampil ketika penyewa sudah login dan mengarah ke halaman `penyewa/riwayat-transaksi`.
+
+---
+
+## F. Implementasi View Denda dan Riwayat Transaksi
+
+### F.1. Membuat View Daftar Denda (`denda.php`)
+Berkas `application/views/admin/denda.php` dibuat menggunakan template AdminLTE untuk menampilkan dua tabel terpisah: pengembalian terlambat yang belum didenda dan pengembalian terlambat yang dendanya sudah tercatat.
+
+**Verifikasi:**
+* Kondisi daftar kosong ditangani dengan pesan informatif.
+* Tautan **Detail / Proses** dan **Cetak Bukti Denda** mengarah ke *route* yang sesuai dengan pengodean karakter `/` menjadi `~`.
+* Seluruh keluaran data diamankan menggunakan `htmlspecialchars()`.
