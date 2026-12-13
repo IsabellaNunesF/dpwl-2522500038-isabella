@@ -131,3 +131,10 @@ Berkas `application/config/routes.php` dimodifikasi dengan menambahkan lima *rou
 **Verifikasi:**
 * Route P2–P12 tetap dipertahankan tanpa duplikasi pemetaan URL.
 * Seluruh route P13 mengarah ke Controller dan method yang sesuai.
+
+### E.2. Mengintegrasikan Menu Denda pada Sidebar Admin
+Berkas `application/views/templates/sidebar.php` dimodifikasi dengan menambahkan menu **Denda Keterlambatan** pada navigasi admin setelah menu **Pengembalian Kendaraan** yang diarahkan ke URL `admin/denda` menggunakan ikon `fa-money`.
+
+**Verifikasi:**
+* Menu Denda Keterlambatan tampil pada sidebar admin dan mengarah ke `admin/denda`.
+* Menu-menu dari pertemuan sebelumnya tetap tersedia.
