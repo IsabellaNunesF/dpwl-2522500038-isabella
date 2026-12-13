@@ -156,3 +156,11 @@ Berkas `application/views/admin/denda.php` dibuat menggunakan template AdminLTE 
 * Kondisi daftar kosong ditangani dengan pesan informatif.
 * Tautan **Detail / Proses** dan **Cetak Bukti Denda** mengarah ke *route* yang sesuai dengan pengodean karakter `/` menjadi `~`.
 * Seluruh keluaran data diamankan menggunakan `htmlspecialchars()`.
+
+### F.2. Membuat View Detail dan Proses Denda (`denda_detail.php`)
+Berkas `application/views/admin/denda_detail.php` dibuat untuk menampilkan informasi lengkap transaksi, penyewa, pembayaran pelunasan, pengembalian kendaraan, daftar kendaraan, serta formulir pencatatan denda (`telat_jam` dan `tarif_per_jam`).
+
+**Verifikasi:**
+* Sistem menghitung durasi keterlambatan dan menampilkan rekomendasi jumlah jam (pembulatan ke atas), namun keputusan akhir tetap dapat disesuaikan oleh admin.
+* Estimasi total denda diperbarui secara *real-time* menggunakan JavaScript saat input diubah.
+* Formulir mengirimkan data melalui metode `POST` dengan dialog konfirmasi sebelum disimpan.
