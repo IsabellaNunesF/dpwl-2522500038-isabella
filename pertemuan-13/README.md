@@ -190,5 +190,7 @@ Berkas `application/views/penyewa/riwayat_transaksi.php` dibuat menggunakan temp
 
 Pengujian skenario di atas dijalankan pada salinan basis data.
 
+Skenario valid juga dijalankan melalui aplikasi: pengembalian `RET/20261203/02` (`INV/20261126/02`) dicatat sebagai `FINE/20261213/1` dengan 4 jam × Rp50.000 = Rp200.000, status transaksi menjadi `selesai`, dan kendaraan `BN 1663 PJ` `tersedia`.
+
 ### G.2. Ekspor Basis Data
 Struktur dan data terbaru setelah seluruh implementasi P13 selesai telah diekspor ke dalam berkas `.sql` di dalam direktori `pertemuan-13\`.
