@@ -171,3 +171,11 @@ Berkas `application/views/admin/denda_cetak.php` dibuat untuk menampilkan dokume
 **Verifikasi:**
 * Memuat kode denda, kode pengembalian, kode transaksi, identitas penyewa, rincian kendaraan, perhitungan denda, dan informasi pelunasan.
 * Tata letak cetak diatur menggunakan CSS `@media print` dengan ukuran kertas A4 orientasi potret (`portrait`) serta menyembunyikan elemen navigasi AdminLTE saat dicetak.
+
+### F.4. Membuat View Riwayat Transaksi Penyewa (`riwayat_transaksi.php`)
+Berkas `application/views/penyewa/riwayat_transaksi.php` dibuat menggunakan template penyewa (`katalog/header.php`, `navbar.php`, `footer.php`) untuk menampilkan seluruh transaksi milik penyewa yang sedang login.
+
+**Verifikasi:**
+* Menampilkan status transaksi dengan *badge* warna yang sesuai untuk 8 status (`keranjang`, `diajukan`, `disetujui`, `aktif`, `lunas`, `selesai`, `ditolak`, `batal`).
+* Rincian pembayaran, pengembalian, dan denda ditampilkan menggunakan komponen Bootstrap *Collapse*.
+* Informasi internal admin (`ket_blk`) tidak ditampilkan pada halaman penyewa.
