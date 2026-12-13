@@ -55,3 +55,18 @@ Setelah pencatatan denda berhasil, status transaksi berubah menjadi `selesai` da
 Riwayat transaksi mengambil seluruh transaksi berdasarkan `user_plg` penyewa yang sedang login. Informasi yang disajikan meliputi status transaksi, kendaraan, pembayaran, proses operasional, pengembalian, dan denda apabila tersedia.
 
 Implementasi direncanakan menggunakan pemisahan tanggung jawab MVC. Model mengelola pengambilan, validasi, perhitungan, dan penyimpanan data; Controller menangani permintaan, pengendalian akses, serta alur proses; sedangkan View menyajikan informasi denda dan riwayat transaksi.
+
+---
+
+## C. Implementasi Model Denda dan Riwayat Transaksi
+
+### C.1. Implementasi Model Denda
+Model Denda diimplementasikan pada `application/models/Denda_model.php` menggunakan PHP dan MySQLi. File ini menyediakan *method* untuk:
+* Mengambil daftar pengembalian terlambat yang belum memiliki denda (`getDaftarDenda()`).
+* Mengambil daftar denda yang sudah tercatat (`getDaftarDendaTercatat()`).
+* Mengambil detail pengembalian (`getDetailDenda()`) dan detail bukti denda (`getDetailBuktiDenda()`).
+* Mengambil daftar kendaraan dalam transaksi (`getDaftarKendaraan()`).
+* Membuat kode denda dengan format `FINE/YYYYMMDD/N` (`buatKodeDenda()`).
+* Memproses pencatatan denda menggunakan transaksi basis data (`prosesDenda()`).
+
+Method `prosesDenda()` memvalidasi persyaratan pengembalian dan status transaksi, mencegah pencatatan denda ganda menggunakan *named lock* (`GET_LOCK`), menyimpan data ke tabel `t_denda`, serta memperbarui status transaksi menjadi `selesai` dan status kendaraan menjadi `tersedia`. Penyimpanan denda dan perubahan status dilakukan dalam satu transaksi basis data (`begin_transaction` & `commit`). Apabila proses mengalami kegagalan, perubahan dibatalkan melalui mekanisme `rollback`.
