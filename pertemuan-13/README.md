@@ -164,3 +164,10 @@ Berkas `application/views/admin/denda_detail.php` dibuat untuk menampilkan infor
 * Sistem menghitung durasi keterlambatan dan menampilkan rekomendasi jumlah jam (pembulatan ke atas), namun keputusan akhir tetap dapat disesuaikan oleh admin.
 * Estimasi total denda diperbarui secara *real-time* menggunakan JavaScript saat input diubah.
 * Formulir mengirimkan data melalui metode `POST` dengan dialog konfirmasi sebelum disimpan.
+
+### F.3. Membuat View Cetak Bukti Denda (`denda_cetak.php`)
+Berkas `application/views/admin/denda_cetak.php` dibuat untuk menampilkan dokumen bukti pencatatan denda yang siap cetak.
+
+**Verifikasi:**
+* Memuat kode denda, kode pengembalian, kode transaksi, identitas penyewa, rincian kendaraan, perhitungan denda, dan informasi pelunasan.
+* Tata letak cetak diatur menggunakan CSS `@media print` dengan ukuran kertas A4 orientasi potret (`portrait`) serta menyembunyikan elemen navigasi AdminLTE saat dicetak.
