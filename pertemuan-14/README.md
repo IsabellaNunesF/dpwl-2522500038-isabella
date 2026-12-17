@@ -101,3 +101,25 @@ Periode transaksi, kendaraan, transaksi selesai, dan denda mengikuti `t_sewa.tgl
 
 - Basis data berisi sisa data uji lama tanpa induk di `t_sewa` (2 baris `t_bayar`, 1 baris `t_pilih`, dan 4 dari 5 baris `t_denda` tidak tersambung ke transaksi). Akibatnya indikator pembayaran (dihitung dari `t_bayar` saja, sesuai modul) bernilai 8 sedangkan total pembayaran pada laporan per transaksi lebih kecil, dan indikator denda (dihubungkan ke `t_sewa`) bernilai 1 dari 5 baris `t_denda`. Data tidak diubah karena struktur dan data basis data tidak boleh diubah tanpa kebutuhan yang ditetapkan.
 - Pada Model, indikator transaksi selesai dan denda mengikuti `t_sewa.tgl_mulai` sesuai kode modul, sedangkan analisis B.2 menyebut `t_kembali.tgl_wkt_blk`. Implementasi mengikuti kode Model.
+
+---
+
+## D. Implementasi Controller Dasbor dan Laporan
+
+### D.1. Pengembangan Controller Admin
+
+Controller Dasbor dikembangkan pada `application/controllers/Admin.php` dengan mengintegrasikan `Dasbor_model.php`.
+
+Pengembangan meliputi:
+
+- Penerapan autentikasi admin melalui `require_admin_login()`.
+- Penentuan periode bawaan dari awal bulan sampai tanggal hari ini.
+- Pengambilan parameter `tanggal_mulai` dan `tanggal_selesai`.
+- Validasi format dan validitas tanggal serta urutan periode.
+- Pemanggilan method Model untuk mengambil ringkasan indikator, transaksi berdasarkan status dan periode, serta pembayaran berdasarkan periode.
+- Pengiriman data dan pesan kesalahan ke View `admin/index`.
+- Pembatasan metode permintaan menggunakan method `wajibMetode()`.
+
+Validasi tanggal dilakukan melalui method `validasiTanggal()` dengan format `YYYY-MM-DD` dan zona waktu `Asia/Jakarta`.
+
+Nama pengguna yang dikirim ke View kini berasal dari `$_SESSION['admin_username']` (sebelumnya teks tetap), sama seperti controller admin lain pada P13.
