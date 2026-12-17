@@ -254,3 +254,9 @@ Catatan pengujian:
 - Data uji: `db_dpwl_isabella` apa adanya (3 transaksi `selesai`, 8 pembayaran valid, 5 pencatatan denda).
 - Temuan: pengujian dijalankan lewat PHP CLI dengan sesi admin simulasi, bukan klik di peramban; alur login, aksi POST (verifikasi, pengembalian, denda), dan sisi penyewa tidak dijalankan ulang. Selisih angka dasbor dan laporan berasal dari sisa data uji tanpa induk (lihat C.1 dan F.2).
 - Perbaikan: tidak ada.
+
+---
+
+## Ekspor Basis Data
+
+Basis data `db_dpwl_isabella` diekspor dengan `mysqldump` setelah seluruh implementasi P14 selesai dan disimpan sebagai `pertemuan-14/db_dpwl_isabella.sql` (struktur dan data terbaru). P14 tidak mengubah struktur maupun data basis data, sehingga isi ekspor sama dengan ekspor P13 (selain penanda waktu ekspor).
