@@ -234,3 +234,23 @@ Hasil implementasi meliputi:
 - Total pembayaran laporan (Rp1.200.000) lebih kecil dari nominal pembayaran dasbor (Rp1.650.000) karena dasbor menghitung semua `t_bayar` valid menurut `tgl_wkt_byr`, sedangkan laporan hanya pembayaran dari transaksi pada periode; selisih Rp450.000 berasal dari 2 baris `t_bayar` sisa data uji yang tidak punya induk di `t_sewa`.
 
 **Status Implementasi:** Selesai
+
+### F.3. Pengujian View Dasbor dan Laporan Sewa
+
+| No. | Skenario | Hasil Aktual | Status |
+| --- | -------- | ------------ | ------ |
+| 1 | Menampilkan dasbor analitik | Halaman `admin` dengan sesi admin tampil dengan enam kartu indikator dan sidebar baru. | Sesuai |
+| 2 | Filter periode dasbor | Periode 2026-11-01 s.d. 2026-12-31: 3, 3, 8, Rp 1.650.000, 3, 1 (cocok dengan kueri langsung ke basis data). Periode 2020-01: semua 0. Tanggal terbalik: pesan galat. | Sesuai |
+| 3 | Menampilkan grafik transaksi berdasarkan status | HTML memuat canvas, keterangan status `selesai` = 3, total 3, dan pemanggilan `Doughnut` dengan Chart.js lokal. Periode kosong menampilkan "Tidak ada data transaksi pada periode ini." Render visual di peramban tidak diuji dalam sesi ini. | Sesuai (render visual belum diperiksa) |
+| 4 | Menampilkan halaman Laporan Sewa | `admin/laporan/sewa` tampil, menu Laporan > Laporan Sewa tersedia di sidebar. | Sesuai |
+| 5 | Filter periode laporan | Periode 2026-11-01 s.d. 2026-12-31 menampilkan 3 transaksi; periode 2020-01 menampilkan "Tidak terdapat transaksi sewa pada periode yang dipilih." | Sesuai |
+| 6 | Menampilkan ringkasan pembayaran dan denda | Total pembayaran Rp 1.200.000 dan total denda Rp 200.000, sama dengan jumlah baris laporan dari Model. | Sesuai |
+| 7 | Menampilkan tabel laporan transaksi | Kolom kode sewa, penyewa, tanggal, waktu ambil, jumlah kendaraan, status, pembayaran valid, dan denda tampil untuk 3 transaksi. | Sesuai |
+| 8 | Pengujian regresi menu dan fitur P1-P13 | Halaman admin madmin, mobil, mpenyewa, pembayaran, pelunasan, serah-terima, pengembalian, dan denda tampil tanpa galat PHP. Katalog menampilkan satu peringatan `htmlspecialchars(): Charset` pada CLI; berkas view katalog identik dengan P13 sehingga bukan dampak P14. | Sesuai |
+
+Catatan pengujian:
+
+- Tanggal pengujian: 2026-12-17.
+- Data uji: `db_dpwl_isabella` apa adanya (3 transaksi `selesai`, 8 pembayaran valid, 5 pencatatan denda).
+- Temuan: pengujian dijalankan lewat PHP CLI dengan sesi admin simulasi, bukan klik di peramban; alur login, aksi POST (verifikasi, pengembalian, denda), dan sisi penyewa tidak dijalankan ulang. Selisih angka dasbor dan laporan berasal dari sisa data uji tanpa induk (lihat C.1 dan F.2).
+- Perbaikan: tidak ada.
