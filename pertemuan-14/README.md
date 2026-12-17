@@ -169,3 +169,23 @@ Perubahan meliputi:
 - Mempertahankan menu administrasi yang telah tersedia pada P1-P13.
 
 Navigasi menggunakan struktur menu AdminLTE 2.4.18 dan URL yang dibentuk melalui `site_url()`. Tombol Logout (form POST ke `auth/logout`) ditambahkan di akhir menu sesuai modul.
+
+### E.3. Pemeriksaan Route dan Navigasi
+
+Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controller yang sesuai dan navigasi P14 telah terintegrasi dengan struktur menu aplikasi.
+
+| No. | Aspek Pemeriksaan | Hasil Aktual | Status |
+| --- | ----------------- | ------------ | ------ |
+| 1 | Pemetaan route laporan | `routes.php` memuat `admin/laporan/sewa` -> `Laporan_controller/sewa`; berkas lolos `php -l`. | Sesuai |
+| 2 | Pemanggilan method `sewa()` | Permintaan `admin/laporan/sewa` dengan sesi admin mencapai `sewa()` dan menghasilkan pesan `View tidak ditemukan: ...views/admin/laporan_sewa.php`, yang dapat diterima pada tahap ini karena View dibuat di tahap F.2. | Sesuai |
+| 3 | Tautan menu Laporan | Submenu Laporan Sewa memakai `site_url('admin/laporan/sewa')`. | Sesuai |
+| 4 | Tautan menu Dasbor Analitik | Menu memakai `site_url('admin')`; halaman `admin` dengan sesi admin tampil dengan sidebar baru. | Sesuai |
+| 5 | Keberlanjutan route dan menu P1-P13 | Seluruh route P1-P13 pada `routes.php` tidak diubah (hanya penambahan di akhir berkas); seluruh item menu P1-P13 masih ada di `sidebar.php`. | Sesuai |
+| 6 | Pengendalian akses admin | Permintaan `admin/laporan/sewa` tanpa sesi admin dialihkan ke `auth/login` oleh `require_admin_login()`. | Sesuai |
+
+**Catatan temuan dan perbaikan:**
+
+- Pengujian dilakukan melalui PHP CLI dengan sesi admin simulasi dan permintaan HTTP ke aplikasi. Pengujian klik menu di peramban dilakukan pada tahap F.3.
+- Tidak ada perbaikan diperlukan.
+
+**Status Pemeriksaan E.3:** Sesuai
