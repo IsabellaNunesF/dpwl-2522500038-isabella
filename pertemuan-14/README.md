@@ -213,3 +213,24 @@ Hasil implementasi meliputi:
 - Keluaran HTML diperiksa lewat PHP CLI: periode 2026-11-01 s.d. 2026-12-31 menampilkan 3, 3, 8, Rp 1.650.000, 3, 1 dan memuat pemanggilan `Doughnut`; periode 2020-01 menampilkan seluruh indikator 0 dan teks "Tidak ada data transaksi pada periode ini."; tanggal mulai melebihi tanggal selesai menampilkan pesan galat. Tampilan visual grafik di peramban diperiksa pada F.3.
 
 **Status Implementasi:** Selesai
+
+### F.2. Pengembangan View Laporan Transaksi
+
+View laporan transaksi dibuat pada `application/views/admin/laporan_sewa.php`.
+
+Hasil implementasi meliputi:
+
+1. Filter laporan berdasarkan tanggal mulai dan tanggal selesai.
+2. Informasi periode laporan.
+3. Rekapitulasi total pembayaran valid dan total denda.
+4. Tabel rincian transaksi dan identitas penyewa.
+5. Informasi periode sewa, kendaraan, dan status transaksi.
+6. Total pembayaran valid dan total denda per transaksi.
+7. Penanganan kondisi laporan tanpa data.
+
+**Catatan temuan dan perbaikan:**
+
+- Keluaran HTML diperiksa lewat PHP CLI: periode 2026-11-01 s.d. 2026-12-31 menampilkan 3 transaksi, total pembayaran Rp 1.200.000 dan total denda Rp 200.000 (sama dengan jumlah baris tabel dari Model); periode 2020-01 menampilkan "Tidak terdapat transaksi sewa pada periode yang dipilih."
+- Total pembayaran laporan (Rp1.200.000) lebih kecil dari nominal pembayaran dasbor (Rp1.650.000) karena dasbor menghitung semua `t_bayar` valid menurut `tgl_wkt_byr`, sedangkan laporan hanya pembayaran dari transaksi pada periode; selisih Rp450.000 berasal dari 2 baris `t_bayar` sisa data uji yang tidak punya induk di `t_sewa`.
+
+**Status Implementasi:** Selesai
