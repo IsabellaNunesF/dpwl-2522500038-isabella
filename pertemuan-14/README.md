@@ -19,3 +19,51 @@
 **Status Baseline P13:** Siap Digunakan
 
 **Catatan:** Pemeriksaan dilakukan lewat perbandingan berkas, kueri langsung ke basis data, dan permintaan HTTP ke aplikasi. Pengujian tampilan penuh per fitur P1-P13 dilakukan ulang sebagai regresi pada tahap F.3.
+
+---
+
+## B. Analisis Kebutuhan Dasbor Analitik dan Laporan Transaksi
+
+### B.1. Kebutuhan Dasbor
+
+Dasbor menyajikan enam indikator utama:
+
+1. Total transaksi penyewaan.
+2. Total kendaraan yang disewa.
+3. Total pembayaran terverifikasi.
+4. Total nominal pembayaran terverifikasi.
+5. Total transaksi selesai.
+6. Total denda tercatat.
+
+Visualisasi menggunakan **Doughnut Chart** untuk menampilkan jumlah transaksi berdasarkan status.
+
+### B.2. Kebutuhan Pengolahan Data
+
+Pengolahan data menggunakan tabel transaksi, penyewa, kendaraan, pembayaran, pengembalian, dan denda sesuai relasi basis data aplikasi.
+
+Dasar periode disesuaikan dengan jenis informasi:
+
+- Transaksi dan kendaraan: `t_sewa.tgl_mulai`.
+- Transaksi selesai dan denda: `t_kembali.tgl_wkt_blk`.
+- Pembayaran: `t_bayar.tgl_wkt_byr`.
+
+Pengolahan menggunakan JOIN, prepared statement, dan fungsi agregasi dengan memperhatikan kemungkinan penggandaan hasil akibat relasi antartabel.
+
+### B.3. Kebutuhan Laporan
+
+Laporan menyajikan informasi transaksi, penyewa, kendaraan, status transaksi, pembayaran, dan denda sesuai ketersediaan data.
+
+Penyaringan dilakukan berdasarkan periode yang dipilih. Hasil rincian dan rekapitulasi harus konsisten dengan data sumber.
+
+### B.4. Pembagian Tanggung Jawab MVC
+
+- **Model:** mengambil dan mengolah data dasbor serta laporan.
+- **Controller:** mengendalikan akses, memvalidasi parameter, dan menyiapkan data untuk View.
+- **View:** menyajikan indikator, grafik donat, filter periode, dan laporan transaksi.
+
+### B.5. Catatan Analisis
+
+- Temuan atau keputusan khusus: satu transaksi dapat memiliki beberapa kendaraan (`t_pilih`) dan beberapa pembayaran (`t_bayar`), sehingga agregasi kendaraan, pembayaran, dan denda pada laporan dipisah dalam subquery per transaksi. Indikator total denda berarti jumlah pencatatan denda; nominal denda per transaksi dihitung terpisah pada laporan dari `telat_jam * tarif_per_jam`.
+- Hal yang perlu diperhatikan saat implementasi: pembayaran memakai batas akhir eksklusif (`tgl_wkt_byr < tanggal_selesai + 1 hari`) karena kolomnya bertipe `datetime`; Chart.js dimuat dari aset lokal AdminLTE; seluruh parameter periode divalidasi di Controller dan dikirim ke Model lewat prepared statement. Pada basis data belum ada foreign key, sehingga relasi mengikuti kolom kunci yang dipakai P13.
+
+**Status Analisis:** Selesai
