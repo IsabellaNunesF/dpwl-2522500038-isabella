@@ -67,3 +67,37 @@ Penyaringan dilakukan berdasarkan periode yang dipilih. Hasil rincian dan rekapi
 - Hal yang perlu diperhatikan saat implementasi: pembayaran memakai batas akhir eksklusif (`tgl_wkt_byr < tanggal_selesai + 1 hari`) karena kolomnya bertipe `datetime`; Chart.js dimuat dari aset lokal AdminLTE; seluruh parameter periode divalidasi di Controller dan dikirim ke Model lewat prepared statement. Pada basis data belum ada foreign key, sehingga relasi mengikuti kolom kunci yang dipakai P13.
 
 **Status Analisis:** Selesai
+
+---
+
+## C. Implementasi Model Dasbor Analitik dan Laporan Transaksi
+
+### C.1. Implementasi Model Dasbor
+
+Model Dasbor diimplementasikan pada `application/models/Dasbor_model.php` menggunakan PHP dan MySQLi prepared statement.
+
+Model ini menyediakan method untuk:
+
+- `getRingkasan()` mengambil enam indikator dasbor berdasarkan periode dan kriteria pada kueri.
+- `getTransaksiPerStatus()` menghitung transaksi berdasarkan status penyewaan.
+- `getTransaksiPerPeriode()` mengelompokkan transaksi berdasarkan bulan tanggal mulai sewa.
+- `getPembayaranPerPeriode()` mengelompokkan pembayaran valid berdasarkan bulan waktu pembayaran.
+- `getLaporanTransaksi()` mengambil laporan transaksi beserta jumlah kendaraan, total pembayaran valid, dan total denda.
+
+Method `ambilSatuBaris()` dan `ambilSemuaBaris()` digunakan untuk menjalankan prepared statement dan mengembalikan hasil kueri dalam bentuk array.
+
+Pengolahan data menggunakan subquery dan fungsi agregasi. Pada laporan transaksi, agregasi kendaraan, pembayaran, dan denda dilakukan secara terpisah agar relasi one-to-many tidak menggandakan nilai agregat per transaksi.
+
+Periode transaksi, kendaraan, transaksi selesai, dan denda mengikuti `t_sewa.tgl_mulai`. Periode pembayaran mengikuti `t_bayar.tgl_wkt_byr` dengan status pembayaran `valid`.
+
+**Pemeriksaan Model** (dijalankan langsung terhadap `db_dpwl_isabella`, periode 2026-11-01 s.d. 2026-12-31):
+
+- `getRingkasan()`: transaksi 3, kendaraan 3, pembayaran valid 8, nominal Rp1.650.000, transaksi selesai 3, denda 1.
+- `getTransaksiPerStatus()`: `selesai` = 3.
+- `getLaporanTransaksi()`: 3 baris, satu baris per transaksi; total pembayaran valid 450.000, 450.000, 300.000 dan total denda 0, 0, 200.000.
+- Periode tanpa transaksi (2020-01-01 s.d. 2020-01-31): seluruh indikator bernilai 0.
+
+**Catatan temuan:**
+
+- Basis data berisi sisa data uji lama tanpa induk di `t_sewa` (2 baris `t_bayar`, 1 baris `t_pilih`, dan 4 dari 5 baris `t_denda` tidak tersambung ke transaksi). Akibatnya indikator pembayaran (dihitung dari `t_bayar` saja, sesuai modul) bernilai 8 sedangkan total pembayaran pada laporan per transaksi lebih kecil, dan indikator denda (dihubungkan ke `t_sewa`) bernilai 1 dari 5 baris `t_denda`. Data tidak diubah karena struktur dan data basis data tidak boleh diubah tanpa kebutuhan yang ditetapkan.
+- Pada Model, indikator transaksi selesai dan denda mengikuti `t_sewa.tgl_mulai` sesuai kode modul, sedangkan analisis B.2 menyebut `t_kembali.tgl_wkt_blk`. Implementasi mengikuti kode Model.
