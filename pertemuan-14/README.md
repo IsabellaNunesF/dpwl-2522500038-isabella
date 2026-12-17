@@ -189,3 +189,27 @@ Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controll
 - Tidak ada perbaikan diperlukan.
 
 **Status Pemeriksaan E.3:** Sesuai
+
+---
+
+## F. Implementasi View Dasbor Analitik dan Laporan Sewa
+
+### F.1. Pengembangan View Dasbor Admin
+
+View dasbor admin dikembangkan pada `application/views/admin/index.php`.
+
+Hasil implementasi meliputi:
+
+1. Enam indikator utama dasbor.
+2. Filter periode berdasarkan tanggal mulai dan tanggal selesai.
+3. Informasi periode yang dipilih.
+4. Satu grafik Doughnut berdasarkan status transaksi.
+5. Keterangan status dan jumlah transaksi.
+6. Integrasi Chart.js menggunakan aset lokal AdminLTE 2.4.18.
+7. Penanganan kondisi data kosong.
+
+**Catatan temuan dan perbaikan:**
+
+- Keluaran HTML diperiksa lewat PHP CLI: periode 2026-11-01 s.d. 2026-12-31 menampilkan 3, 3, 8, Rp 1.650.000, 3, 1 dan memuat pemanggilan `Doughnut`; periode 2020-01 menampilkan seluruh indikator 0 dan teks "Tidak ada data transaksi pada periode ini."; tanggal mulai melebihi tanggal selesai menampilkan pesan galat. Tampilan visual grafik di peramban diperiksa pada F.3.
+
+**Status Implementasi:** Selesai
